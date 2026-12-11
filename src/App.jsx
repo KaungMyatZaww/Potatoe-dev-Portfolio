@@ -25,7 +25,7 @@ const HOME_SECTIONS = [
   { id: "hero", label: "Introduction", tone: "paper", wash: "hero", priority: true, Component: Hero },
   { id: "about", label: "About me", tone: "ink", wash: "corner", Component: About },
   { id: "experience", label: "Work experience", tone: "paper", wash: "band", Component: Experience },
-  { id: "skills", label: "Skills and technologies", tone: "ink", wash: "slash", Component: Skill },
+  { id: "skills", label: "Skills and technologies", tone: "ink", wash: null, Component: Skill },
   { id: "project", label: "Featured projects", tone: "paper", wash: null, Component: Project },
   { id: "contact", label: "Contact", tone: "ink", wash: "slash", Component: Contact },
 ];

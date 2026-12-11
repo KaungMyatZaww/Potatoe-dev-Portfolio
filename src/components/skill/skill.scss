@@ -1,5 +1,14 @@
 @use "../../styles/mixins" as *;
 
+// ---------------------------------------------------------------------------
+// Skills: proof first, then the whole stack as layered lanes.
+//
+// The section sits on the ink surface, so the ink that used to be a single
+// ambient wash is now structural — one drawn stroke per lane. That is also why
+// the section carries no wash of its own (see app.scss): two competing ink
+// masses in one section reads as noise.
+// ---------------------------------------------------------------------------
+
 .skill {
   position: relative;
   overflow: hidden;
@@ -10,110 +19,41 @@
     z-index: 1;
   }
 
-  // Collapsed-border specimen sheet — hairline cells, no gaps, no radius.
-  &__grid {
+  // --- Proof cards --------------------------------------------------------
+  // Collapsed hairlines, no gaps, no radius: the plate language the rest of the
+  // site uses, rather than a bento of floating tiles.
+  &__proof {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border-top: 1px solid var(--line);
     border-left: 1px solid var(--line);
+    margin-bottom: clamp(var(--sp-7), 6vw, var(--sp-8));
   }
 
-  &__cell {
-    position: relative;
+  &__card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: var(--sp-4);
-    min-height: clamp(150px, 17vw, 200px);
+    gap: var(--sp-3);
+    min-width: 0;
     padding: var(--sp-5);
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    background: transparent;
-    transition: background-color var(--dur) var(--ease-out);
-
-    // Vermilion corner tick that draws in on hover.
-    &::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: -1px;
-      width: 22px;
-      height: 22px;
-      border-top: 1px solid var(--accent);
-      border-left: 1px solid var(--accent);
-      opacity: 0;
-      transform: scale(0.5);
-      transform-origin: top left;
-      transition: opacity var(--dur) var(--ease-out),
-        transform var(--dur) var(--ease-out);
-    }
-
-    &:hover {
-      background: var(--tint-strong);
-
-      &::before {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @include reduced-motion {
-      transition: none;
-    }
   }
 
-  &__cell-meta {
+  &__card-marks {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
+    align-items: center;
     gap: var(--sp-3);
-  }
-
-  &__ordinal {
-    font-family: var(--font-mono);
-    font-size: var(--fs-3xs);
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: var(--tracking-wide);
-  }
-
-  &__category {
-    @include label(var(--fs-3xs));
-    color: var(--text-faint);
-    text-align: right;
-    letter-spacing: var(--tracking-wider);
-  }
-
-  &__mark {
-    display: grid;
-    place-items: center;
-    flex: 1 1 auto;
+    margin-bottom: var(--sp-2);
 
     img {
-      width: clamp(38px, 4vw, 56px);
-      height: auto;
+      width: 32px;
+      height: 32px;
       object-fit: contain;
-      filter: grayscale(0) brightness(1);
-      opacity: 1;
-      transition: transform var(--dur-slow) var(--ease-out);
     }
   }
 
-  &__monogram {
-    font-family: var(--font-mono);
-    font-size: clamp(0.85rem, 1.5vw, 1.05rem);
-    font-weight: 600;
-    letter-spacing: var(--tracking-wider);
-    color: var(--text-dim);
-    border: 1px solid var(--line);
-    padding: var(--sp-2) var(--sp-3);
-  }
-
-  &__cell:hover &__mark img {
-    transform: scale(1.08);
-  }
-
-  &__name {
+  &__card-name {
     font-family: var(--font-display);
     font-size: var(--fs-h3);
     font-weight: 600;
@@ -121,37 +61,186 @@
     letter-spacing: var(--tracking-tight);
   }
 
-  // --- Responsive ---------------------------------------------------------
-  @include until($bp-lg) {
-    &__grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+  &__card-evidence {
+    font-size: var(--fs-sm);
+    line-height: var(--lh-body);
+    color: var(--text-dim);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  // The receipt: which project the evidence belongs to.
+  &__card-project {
+    @include label(var(--fs-3xs));
+    color: var(--accent-soft);
+    margin-top: auto;
+    padding-top: var(--sp-3);
+    overflow-wrap: break-word;
+  }
+
+  // Unsupplied copy is impossible to miss in the browser.
+  .is-todo {
+    text-decoration: underline dashed;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--accent-soft);
+  }
+
+  // --- Lanes --------------------------------------------------------------
+  &__lanes {
+    display: block;
+  }
+
+  &__lane {
+    display: grid;
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(var(--sp-4), 3vw, var(--sp-7));
+    row-gap: var(--sp-4);
+    min-width: 0;
+    padding-block: var(--sp-5) var(--sp-6);
+  }
+
+  &__lane-title {
+    @include label(var(--fs-2xs));
+    position: relative;
+    align-self: start;
+    padding-left: var(--sp-4);
+    padding-top: 0.35em;
+    color: var(--text);
+    overflow-wrap: break-word;
+
+    // Oxblood tick: decoration only, so it never carries meaning.
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.9em;
+      width: 12px;
+      height: 1px;
+      background: var(--accent-decor);
     }
   }
 
-  @include until($bp-md) {
-    &__grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  &__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: clamp(var(--sp-4), 2.6vw, var(--sp-6));
+    row-gap: var(--sp-3);
+    min-width: 0;
+  }
+
+  &__tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  &__tool-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &__tool-name {
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    color: var(--text-dim);
+    white-space: nowrap;
+    transition: color var(--dur) var(--ease-out);
+  }
+
+  &__tool:hover &__tool-name {
+    color: var(--text);
+  }
+
+  // --- The drawn rule -----------------------------------------------------
+  // A filled shape cannot be dash-animated, so the stroke is wiped in with a
+  // clip-path that travels left to right. One pass, never re-run.
+  // The wrapper is the element <useReveal> observes, so it has to keep normal
+  // geometry. Clipping the observed element itself reports a zero intersection
+  // and the stroke would never draw, so the clip lives on the SVG inside it.
+  &__stroke-wrap {
+    grid-column: 1 / -1;
+    height: clamp(18px, 1.9vw, 26px);
+    color: var(--paper-dim);
+  }
+
+  &__stroke {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: calc(var(--stroke-weight, 1) * 0.9);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1200ms var(--ease-out);
+    transition-delay: calc(var(--stroke-index, 0) * 70ms);
+  }
+
+  &__stroke-wrap.is-visible &__stroke {
+    clip-path: inset(0 0 0 0);
+  }
+
+  // --- Responsive ---------------------------------------------------------
+  @include until($bp-lg) {
+    &__proof {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    // An odd card count over two columns leaves one hollow cell, and the
+    // collapsed-border frame would close around a gap. Let the last card take
+    // the full row instead.
+    &__card:last-child:nth-child(odd) {
+      grid-column: span 2;
     }
   }
 
   @include until($bp-xs) {
-    &__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    &__proof {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    &__cell {
-      min-height: 128px;
-      padding: var(--sp-3);
+    &__card:last-child:nth-child(odd) {
+      grid-column: span 1;
     }
 
-    &__name {
-      font-size: 1rem;
-      overflow-wrap: break-word;
+    &__card {
+      padding: var(--sp-4);
     }
 
-    &__category {
-      display: none;
+    // Label above the tools on a phone; the lane grid collapses to one column.
+    &__lane {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--sp-3);
+      padding-block: var(--sp-4) var(--sp-5);
     }
 
+    &__stroke-wrap {
+      height: 18px;
+    }
+
+    &__tool-name {
+      font-size: 0.875rem;
+    }
+  }
+
+  @include reduced-motion {
+    &__stroke {
+      clip-path: none;
+      transition: none;
+    }
+
+    &__tool-name {
+      transition: none;
+    }
   }
 }

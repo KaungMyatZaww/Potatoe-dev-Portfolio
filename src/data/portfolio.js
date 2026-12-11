@@ -54,44 +54,87 @@ export const experience = [
   },
 ];
 
-// Skill marks are flat SVGs tinted to the site ink palette so the specimen
-// sheet stays legible on the dark surface. Entries without an official mark
-// (SQL, REST APIs, AWS) fall back to the `short` monogram.
+// Skill marks are flat SVGs tinted to the site ink palette so the lane rows stay
+// legible on the dark surface. SQL, REST APIs and AWS have no official mark and
+// carry no `logo`: they render as the name alone, aligned with every other name
+// in the row. No invented badges.
+//
+// Every tool belongs to exactly one lane, and the lane order below is the order
+// the section renders — client to infrastructure, following the request path.
+export const skillLanes = [
+  { id: "client", label: "Client" },
+  { id: "api", label: "API" },
+  { id: "data", label: "Data" },
+  { id: "runtime", label: "Runtime & Languages" },
+  { id: "infra", label: "Infra" },
+];
+
 export const skills = [
-  { name: "TypeScript", category: "Language", logo: "/images/skills/typescript.svg" },
-  { name: "JavaScript", category: "Language", logo: "/images/skills/javascript.svg" },
-  { name: "PHP", category: "Language", logo: "/images/skills/php.svg" },
-  { name: "SQL", category: "Language", short: "SQL" },
+  { name: "React", lane: "client", logo: "/images/skills/react.svg" },
+  { name: "Next.js", lane: "client", logo: "/images/skills/nextdotjs.svg" },
+  { name: "Angular", lane: "client", logo: "/images/skills/angular.svg" },
+  { name: "Vue.js", lane: "client", logo: "/images/skills/vuedotjs.svg" },
+  { name: "React Native", lane: "client", logo: "/images/skills/react.svg" },
+  { name: "Tailwind CSS", lane: "client", logo: "/images/skills/tailwindcss.svg" },
 
-  { name: "React", category: "Frontend", logo: "/images/skills/react.svg" },
-  { name: "Next.js", category: "Frontend", logo: "/images/skills/nextdotjs.svg" },
-  { name: "Angular", category: "Frontend", logo: "/images/skills/angular.svg" },
-  { name: "Vue.js", category: "Frontend", logo: "/images/skills/vuedotjs.svg" },
-  { name: "React Native", category: "Mobile", logo: "/images/skills/react.svg" },
-  { name: "Tailwind CSS", category: "Frontend", logo: "/images/skills/tailwindcss.svg" },
+  { name: "REST APIs", lane: "api" },
+  { name: "Socket.io", lane: "api", logo: "/images/skills/socketdotio.svg" },
+  { name: "NestJS", lane: "api", logo: "/images/skills/nestjs.svg" },
+  { name: "Express", lane: "api", logo: "/images/skills/express.svg" },
+  { name: "Laravel", lane: "api", logo: "/images/skills/laravel.svg" },
 
-  { name: "Node.js", category: "Backend", logo: "/images/skills/nodedotjs.svg" },
-  { name: "NestJS", category: "Backend", logo: "/images/skills/nestjs.svg" },
-  { name: "Express", category: "Backend", logo: "/images/skills/express.svg" },
-  { name: "Laravel", category: "Backend", logo: "/images/skills/laravel.svg" },
-  { name: "REST APIs", category: "Backend", short: "REST" },
-  { name: "Socket.io", category: "Backend", logo: "/images/skills/socketdotio.svg" },
+  { name: "PostgreSQL", lane: "data", logo: "/images/skills/postgresql.svg" },
+  { name: "MySQL", lane: "data", logo: "/images/skills/mysql.svg" },
+  { name: "MongoDB", lane: "data", logo: "/images/skills/mongodb.svg" },
+  { name: "Redis", lane: "data", logo: "/images/skills/redis.svg" },
+  { name: "SQLite", lane: "data", logo: "/images/skills/sqlite.svg" },
+  { name: "Prisma", lane: "data", logo: "/images/skills/prisma.svg" },
+  { name: "Sequelize", lane: "data", logo: "/images/skills/sequelize.svg" },
 
-  { name: "PostgreSQL", category: "Database", logo: "/images/skills/postgresql.svg" },
-  { name: "MySQL", category: "Database", logo: "/images/skills/mysql.svg" },
-  { name: "MongoDB", category: "Database", logo: "/images/skills/mongodb.svg" },
-  { name: "Redis", category: "Database", logo: "/images/skills/redis.svg" },
-  { name: "SQLite", category: "Database", logo: "/images/skills/sqlite.svg" },
-  { name: "Prisma", category: "Database", logo: "/images/skills/prisma.svg" },
-  { name: "Sequelize", category: "Database", logo: "/images/skills/sequelize.svg" },
+  { name: "TypeScript", lane: "runtime", logo: "/images/skills/typescript.svg" },
+  { name: "JavaScript", lane: "runtime", logo: "/images/skills/javascript.svg" },
+  { name: "PHP", lane: "runtime", logo: "/images/skills/php.svg" },
+  { name: "SQL", lane: "runtime" },
+  { name: "Node.js", lane: "runtime", logo: "/images/skills/nodedotjs.svg" },
 
-  { name: "Docker", category: "Infrastructure", logo: "/images/skills/docker.svg" },
-  { name: "Nginx", category: "Infrastructure", logo: "/images/skills/nginx.svg" },
-  { name: "PM2", category: "Infrastructure", logo: "/images/skills/pm2.svg" },
-  { name: "Linux", category: "Infrastructure", logo: "/images/skills/linux.svg" },
-  { name: "AWS", category: "Infrastructure", short: "AWS" },
-  { name: "DigitalOcean", category: "Infrastructure", logo: "/images/skills/digitalocean.svg" },
-  { name: "Git", category: "Infrastructure", logo: "/images/skills/git.svg" },
+  { name: "Docker", lane: "infra", logo: "/images/skills/docker.svg" },
+  { name: "Nginx", lane: "infra", logo: "/images/skills/nginx.svg" },
+  { name: "PM2", lane: "infra", logo: "/images/skills/pm2.svg" },
+  { name: "Linux", lane: "infra", logo: "/images/skills/linux.svg" },
+  { name: "AWS", lane: "infra" },
+  { name: "DigitalOcean", lane: "infra", logo: "/images/skills/digitalocean.svg" },
+  { name: "Git", lane: "infra", logo: "/images/skills/git.svg" },
+];
+
+// ---------------------------------------------------------------------------
+// Proof cards — the tools that carry a receipt, not just a name.
+//
+// Every line here is supplied copy, not generated. Keep it that way: if a card
+// needs a placeholder again, a `TODO` prefix renders with a dashed underline so
+// it cannot ship unnoticed.
+// ---------------------------------------------------------------------------
+export const skillProof = [
+  {
+    name: "NestJS",
+    logos: ["/images/skills/nestjs.svg"],
+    evidence:
+      "Built the carrier billing platform essentially solo, serving up to 10,000 users a day.",
+    project: "1875 × U9",
+  },
+  {
+    name: "PostgreSQL",
+    logos: ["/images/skills/postgresql.svg"],
+    evidence:
+      "Replaced a sequential renewal loop with concurrent workers using FOR UPDATE SKIP LOCKED.",
+    project: "1875 × U9",
+  },
+  {
+    name: "React / Next.js",
+    logos: ["/images/skills/react.svg", "/images/skills/nextdotjs.svg"],
+    evidence:
+      "Built dashboard and reporting views with revenue breakdowns and pagination.",
+    project: "1875 Admin",
+  },
 ];
 
 // ---------------------------------------------------------------------------
