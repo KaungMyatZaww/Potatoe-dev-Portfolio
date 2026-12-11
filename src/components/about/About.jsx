@@ -4,8 +4,8 @@ import "./about.scss";
 
 const FACTS = [
   { label: "Base", value: "Yangon, Myanmar" },
-  { label: "Focus", value: "Full-Stack / MERN" },
-  { label: "Status", value: "Open to work" },
+  { label: "Focus", value: "Full-Stack / Backend" },
+  { label: "Status", value: "Open to relocation" },
 ];
 
 function About() {
@@ -18,7 +18,7 @@ function About() {
         <SectionHeader
           index="01"
           kicker="Who i am."
-          title="Thinking outside the box!."
+          title="Systems that run in production."
         />
 
         <div
@@ -26,9 +26,24 @@ function About() {
           className={`about__copy reveal ${copyVisible ? "is-visible" : ""}`}
         >
           <p>
-            I am just a dude who likes coding like i said. I am a full-stack
-            developer specializing MERN stack development. I am really
-            passionate about coding. So hit me up!
+            I build production web systems end to end — database schema, APIs,
+            UI, and the Linux servers they run on. Most of my work is TypeScript
+            and Node.js, with React and Next.js on the front.
+          </p>
+
+          <p>
+            I am the sole developer of 1875 Baydin x U9, a telco billing
+            platform in production with 133,740 registered users and 115,734
+            active accounts. I also built BizFlow CRM Desktop, an offline-first
+            Electron and React CRM with signed licensing and release
+            infrastructure, and owned five modules in a greenfield enterprise
+            CRM.
+          </p>
+
+          <p>
+            My core stack is TypeScript, Node.js, NestJS, React, Next.js,
+            PostgreSQL, Redis, Prisma, Docker and Linux. I am based in Yangon
+            and open to full-stack and backend roles in Myanmar and Thailand.
           </p>
 
           <dl className="about__facts">

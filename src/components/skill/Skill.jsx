@@ -3,6 +3,16 @@ import useReveal from "../../hooks/useReveal";
 import { skills } from "../../data/portfolio";
 import "./skill.scss";
 
+/**
+ * Skills without an official brand mark (SQL, REST APIs, AWS, mCloud) render a
+ * typographic monogram instead of a broken image.
+ */
+function monogram(name) {
+  const words = name.replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/);
+  if (words.length === 1) return words[0].slice(0, 4).toUpperCase();
+  return words.map((word) => word[0]).join("").slice(0, 4).toUpperCase();
+}
+
 function SkillCell({ skill, index }) {
   const [ref, isVisible] = useReveal({ threshold: 0.1 });
   const ordinal = String(index + 1).padStart(2, "0");
@@ -18,13 +28,13 @@ function SkillCell({ skill, index }) {
       </div>
 
       <div className="skill__mark">
-        <img
-          src={skill.logoHover}
-          alt=""
-          width="56"
-          height="56"
-          loading="lazy"
-        />
+        {skill.logo ? (
+          <img src={skill.logo} alt="" width="56" height="56" loading="lazy" />
+        ) : (
+          <span className="skill__monogram" aria-hidden="true">
+            {skill.short || monogram(skill.name)}
+          </span>
+        )}
       </div>
 
       <h3 className="skill__name">{skill.name}</h3>

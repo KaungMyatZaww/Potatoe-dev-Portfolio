@@ -22,7 +22,11 @@ function Hero() {
             <span>What I do.</span>
           </p>
 
-          <p className="hero__copy">I like coding. And creating for LIVES easier.</p>
+          <p className="hero__copy">
+            Full-stack engineer in Yangon. I build billing, CRM and messaging
+            systems that run in production — TypeScript, Node.js, PostgreSQL,
+            and the Linux servers behind them.
+          </p>
 
           <div className="hero__actions">
             <a className="btn btn--primary" href="#about">
@@ -30,8 +34,8 @@ function Hero() {
             </a>
             <a
               className="btn btn--ghost"
-              href="/RESUME.pdf"
-              download
+              href="/Kaung-Myat-Zaw-Resume.pdf"
+              download="Kaung-Myat-Zaw-Resume.pdf"
               aria-label="Download my resume as a PDF"
             >
               Résumé

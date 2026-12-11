@@ -39,7 +39,7 @@ function Navbar() {
           <img src="/images/logo-removebg.png" alt="" width="40" height="40" />
           <span className="navbar__brand-text">
             <span className="navbar__brand-name">Potatoe</span>
-            <span className="navbar__brand-role">Full-Stack Developer</span>
+            <span className="navbar__brand-role">Full-Stack Software Engineer</span>
           </span>
         </a>
 
@@ -61,7 +61,11 @@ function Navbar() {
         </nav>
 
         <div className="navbar__actions">
-          <a className="navbar__resume" href="/RESUME.pdf" download>
+          <a
+            className="navbar__resume"
+            href="/Kaung-Myat-Zaw-Resume.pdf"
+            download="Kaung-Myat-Zaw-Resume.pdf"
+          >
             Résumé
           </a>
 
@@ -105,8 +109,8 @@ function Navbar() {
         </nav>
         <a
           className="btn btn--primary navbar__menu-resume"
-          href="/RESUME.pdf"
-          download
+          href="/Kaung-Myat-Zaw-Resume.pdf"
+          download="Kaung-Myat-Zaw-Resume.pdf"
           onClick={() => setIsOpen(false)}
         >
           Get My Resume

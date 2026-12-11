@@ -99,6 +99,16 @@
     }
   }
 
+  &__monogram {
+    font-family: var(--font-mono);
+    font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wider);
+    color: var(--text-dim);
+    border: 1px solid var(--line);
+    padding: var(--sp-2) var(--sp-3);
+  }
+
   &__cell:hover &__mark img {
     transform: scale(1.08);
   }
