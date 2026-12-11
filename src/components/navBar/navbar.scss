@@ -233,6 +233,20 @@
   }
 
   // --- Responsive ---------------------------------------------------------
+  // Six nav links plus the résumé pill stop fitting once the brand carries the
+  // full job title, so the bar collapses to the menu well before the layout's
+  // own breakpoint.
+  @include until($bp-lg) {
+    &__nav,
+    &__resume {
+      display: none;
+    }
+
+    &__toggle {
+      display: flex;
+    }
+  }
+
   @include until($bp-md) {
     &__inner {
       gap: var(--sp-3);
