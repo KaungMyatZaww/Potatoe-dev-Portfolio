@@ -1,5 +1,17 @@
 @use "../../styles/mixins" as *;
 
+// ---------------------------------------------------------------------------
+// About.
+//
+// One grid, two registers: a lead column and a proof column. Named areas keep
+// the mobile reading order in the markup (heading, intro, proof, details,
+// actions) instead of duplicating nodes to reorder them.
+//
+// No panel is drawn. The proof is held together by hairlines between entries,
+// the same rule language as the work history, so it reads as a ledger rather
+// than a card.
+// ---------------------------------------------------------------------------
+
 .about {
   position: relative;
   overflow: hidden;
@@ -8,27 +20,131 @@
     @include section-shell;
     position: relative;
     z-index: 1;
-  }
 
-  // --- Copy column --------------------------------------------------------
-  &__copy {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-5);
-    max-width: 720px;
+    display: grid;
+    grid-template-columns: 55fr 45fr;
+    grid-template-areas:
+      "head    proof"
+      "lead    proof"
+      "actions proof"
+      "facts   facts";
+    column-gap: clamp(var(--sp-6), 6vw, var(--sp-9));
+    row-gap: var(--sp-6);
+    align-content: start;
+    align-items: start;
 
-    > p {
-      font-size: clamp(1.0625rem, 1.5vw, 1.5rem);
-      line-height: 1.6;
-      color: var(--text-dim);
-      max-width: 46ch;
+    // The shared header carries a bottom margin for stacked sections; in the
+    // grid the gap does that job, and the margin would double it.
+    > .section-header {
+      grid-area: head;
+      margin-bottom: 0;
     }
   }
 
-  &__facts {
+  // Small mono type on this ground: `--accent` lands at ~4:1, under AA. The
+  // shared header is left alone; the override is scoped to About so the rest
+  // of the page keeps its current value until it is changed deliberately.
+  .section-header__index {
+    color: var(--accent-soft);
+  }
+
+  // --- Lead ---------------------------------------------------------------
+  &__lead {
+    grid-area: lead;
+
+    p {
+      font-family: var(--font-display);
+      font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+      line-height: 1.62;
+      color: var(--text);
+      max-width: 54ch;
+      text-wrap: pretty;
+    }
+  }
+
+  // --- Proof panel --------------------------------------------------------
+  &__proof {
+    grid-area: proof;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-self: start;
+  }
+
+  &__proof-entry {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding-block: var(--sp-5);
+
+    // Hairlines fall between entries only — no frame around the panel.
+    & + & {
+      border-top: 1px solid var(--line);
+    }
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  &__proof-name {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    line-height: var(--lh-snug);
+    letter-spacing: var(--tracking-tight);
+    color: var(--text);
+  }
+
+  &__metrics {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--sp-6);
+    gap: var(--sp-3) clamp(var(--sp-5), 3vw, var(--sp-7));
+    margin: 0;
+  }
+
+  // Term before description in the markup (screen readers hear "registered
+  // users: 133,740"); reversed visually so the figure leads.
+  &__metric {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 3px;
+  }
+
+  &__metric-label {
+    @include label(var(--fs-3xs));
+    color: var(--text-dim);
+  }
+
+  &__metric-value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  &__proof-detail {
+    font-size: var(--fs-body);
+    line-height: 1.62;
+    color: var(--text-dim);
+    max-width: 46ch;
+  }
+
+  // --- Facts: one row under both columns ----------------------------------
+  &__facts {
+    grid-area: facts;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4) var(--sp-6);
+    margin: 0;
     padding-top: var(--sp-5);
     border-top: 1px solid var(--line);
   }
@@ -40,7 +156,7 @@
 
     dt {
       @include label(var(--fs-3xs));
-      color: var(--accent);
+      color: var(--accent-soft);
     }
 
     dd {
@@ -51,7 +167,9 @@
     }
   }
 
+  // --- Actions ------------------------------------------------------------
   &__actions {
+    grid-area: actions;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -60,7 +178,8 @@
 
   &__mail {
     @include label(var(--fs-2xs));
-    color: var(--text-dim);
+    @include focus-ring;
+    color: var(--text);
     transition: color var(--dur) var(--ease-out);
 
     &:hover {
@@ -69,11 +188,22 @@
   }
 
   // --- Responsive ---------------------------------------------------------
+  // Below the two-column threshold the grid unwinds to the source order:
+  // heading, intro, proof, details, actions.
   @include until($bp-md) {
-    &__facts {
-      gap: var(--sp-4);
+    &__inner {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "head"
+        "lead"
+        "proof"
+        "facts"
+        "actions";
+      row-gap: var(--sp-6);
     }
+  }
 
+  @include until($bp-xs) {
     &__actions {
       flex-direction: column;
       align-items: stretch;
@@ -87,5 +217,4 @@
       padding-block: var(--sp-2);
     }
   }
-
 }
