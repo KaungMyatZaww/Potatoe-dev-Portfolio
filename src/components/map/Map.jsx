@@ -10,7 +10,7 @@ import {
 // src/styles/_tokens.scss — keep them in sync.
 const LAND = "#1a1f2e";
 const LAND_STROKE = "rgba(237, 233, 224, 0.22)";
-const ORIGIN = "#c0392b";
+const ORIGIN = "#c24b4b";
 
 const ORIGIN_COORDS = [96.199379, 16.871311]; // Yangon
 const ORIGIN_NAME = "Myanmar";

@@ -40,11 +40,11 @@
   }
 
   &--primary {
-    background: var(--accent);
+    background: var(--accent-bg);
     color: var(--paper);
 
     &:hover:not(:disabled) {
-      background: var(--accent-strong);
+      background: var(--accent-bg-strong);
     }
   }
 

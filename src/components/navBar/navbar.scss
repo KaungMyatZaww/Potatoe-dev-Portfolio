@@ -84,7 +84,7 @@
     gap: var(--sp-2);
     padding-block: var(--sp-2);
 
-    // Vermilion underline that grows from the left on hover.
+    // Crimson underline that grows from the left on hover.
     &::after {
       content: "";
       position: absolute;
@@ -144,8 +144,8 @@
       color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
 
     &:hover {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--accent-bg);
+      border-color: var(--accent-bg);
       color: var(--paper);
     }
   }
@@ -229,7 +229,18 @@
   }
 
   &__menu-resume {
-    align-self: flex-start;
+    align-self: stretch;
+    text-align: center;
+    padding-block: var(--sp-4);
+  }
+
+  // The menu's own `a` rule out-specifies .btn, so the pill has to restate the
+  // label treatment and the paper text colour it needs on an accent fill.
+  &__menu a#{&}__menu-resume {
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: var(--fs-2xs);
+    font-weight: 400;
   }
 
   // --- Responsive ---------------------------------------------------------

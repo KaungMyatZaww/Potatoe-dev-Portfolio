@@ -9,15 +9,15 @@
 //
 // Their values are not invented; they were sampled from the supplied reference
 // images. Paper reads (200, 200, 192) and the void (12, 12, 12), and the whole
-// set is near-pure greyscale — the vermilion seal is the only chroma in the
-// reference, so chroma stays reserved for accent.
+// set is near-pure greyscale. A deep crimson is the one chroma in the system,
+// so chroma stays reserved for accent.
 //
 // `--text`, `--line`, `--accent` and friends are *surface-scoped*: they are
 // (re)defined per surface in _surfaces.scss, so a component partial only ever
 // asks for `var(--text)` and gets the correct value on either page. Raw palette
 // entries are for the surface definitions themselves.
 //
-// A few entries (--indigo, --gold, --steel) cannot be read by SVG
+// A few entries (--crimson, --gold, --steel) cannot be read by SVG
 // presentation attributes, so Map.jsx mirrors their hex values as literals.
 // Keep those in sync.
 // ---------------------------------------------------------------------------
@@ -46,9 +46,16 @@
   --paper-ghost: #3d3a35;
 
   // --- Palette: accents ----------------------------------------------------
-  --vermilion: #b8341f; // hanko seal red, as it reads on paper
-  --vermilion-bright: #e0503a; // the same colour lifted for dark grounds
-  --indigo: #2e3e63; // aizome blue — mirrored in Map.jsx
+  // One hue, five weights. `--accent` is the colour text and rules use;
+  // `--accent-bg` is the fill for buttons, which need a weight dark enough to
+  // carry paper-coloured text on either surface.
+  --crimson: #8b1e1e; // the accent as it reads on paper — mirrored in Map.jsx
+  --crimson-deep: #6b1616; // hover / pressed on paper
+  --crimson-bright: #c24b4b; // the same hue lifted for dark grounds
+  --crimson-glow: #d97a7a; // hover / focus on dark grounds
+  --crimson-soft: #d4675c; // the only red light enough for small type on ink
+  --crimson-fill: #8b1e1e; // filled buttons on dark grounds
+  --crimson-fill-hover: #6b1616;
   --gold: #b08d57; // brass fittings — mirrored in Map.jsx
   --steel: #c6cbd1; // blade steel
 
@@ -60,8 +67,10 @@
   --line: rgba(232, 230, 223, 0.1);
   --line-strong: rgba(232, 230, 223, 0.24);
   --tint: rgba(232, 230, 223, 0.03);
-  --accent: var(--vermilion);
-  --accent-strong: var(--vermilion-bright);
+  --accent: var(--crimson-bright);
+  --accent-strong: var(--crimson-glow);
+  --accent-bg: var(--crimson-fill);
+  --accent-bg-strong: var(--crimson-fill-hover);
 
   // --- Type families ------------------------------------------------------
   --font-display: "Shippori Mincho", "Iowan Old Style", "Palatino Linotype",

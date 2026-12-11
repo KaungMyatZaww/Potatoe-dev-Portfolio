@@ -76,7 +76,7 @@
       }
 
       &:invalid:not(:placeholder-shown) {
-        border-color: rgba(192, 57, 43, 0.6);
+        border-color: rgba(194, 75, 75, 0.6);
       }
 
       @include reduced-motion {
@@ -148,7 +148,7 @@
     height: 6px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.5);
+    box-shadow: 0 0 0 0 rgba(194, 75, 75, 0.5);
     animation: map-ping 2.4s var(--ease-out) infinite;
     flex: none;
 
@@ -258,12 +258,12 @@
 
 @keyframes map-ping {
   0% {
-    box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.55);
+    box-shadow: 0 0 0 0 rgba(194, 75, 75, 0.55);
   }
   70% {
-    box-shadow: 0 0 0 9px rgba(192, 57, 43, 0);
+    box-shadow: 0 0 0 9px rgba(194, 75, 75, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(192, 57, 43, 0);
+    box-shadow: 0 0 0 0 rgba(194, 75, 75, 0);
   }
 }

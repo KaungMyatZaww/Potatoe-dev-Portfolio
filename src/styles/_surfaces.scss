@@ -23,8 +23,15 @@
   --line-strong: rgba(22, 21, 15, 0.34);
   --tint: rgba(22, 21, 15, 0.04);
   --tint-strong: rgba(22, 21, 15, 0.08);
-  --accent: var(--vermilion);
-  --accent-strong: #8f2615;
+  --accent: var(--crimson);
+  --accent-strong: var(--crimson-deep);
+  // Small accent *type*. The soft red that reads on ink is far too light for
+  // the sheet, so paper keeps the deep crimson instead.
+  --accent-soft: var(--crimson);
+  // Decorative marks only — never type. Kept oxblood on both surfaces.
+  --accent-decor: var(--crimson);
+  --accent-bg: var(--crimson);
+  --accent-bg-strong: var(--crimson-deep);
 
   // Grain darkens a light sheet; on a dark ground the same blend is invisible.
   --grain-blend: multiply;
@@ -42,8 +49,12 @@
   --line-strong: rgba(232, 230, 223, 0.24);
   --tint: rgba(232, 230, 223, 0.03);
   --tint-strong: rgba(232, 230, 223, 0.07);
-  --accent: var(--vermilion-bright);
-  --accent-strong: var(--vermilion-bright);
+  --accent: var(--crimson-bright);
+  --accent-strong: var(--crimson-glow);
+  --accent-soft: var(--crimson-soft);
+  --accent-decor: var(--crimson);
+  --accent-bg: var(--crimson-fill);
+  --accent-bg-strong: var(--crimson-fill-hover);
 
   // Screen is the only blend that lifts a near-black ground enough to read.
   --grain-blend: screen;
